@@ -12,19 +12,22 @@ MODES = {
     "object": "不长脸和四肢，用同一物品的侧缘和底面完成贴镜与遮镜，保持材质与轮廓。"
 }
 STAGES = {
-    "A": "先单独出镜，突然拉远，再分散至画边，主角抬头。此段不提前扑近。",
-    "B": "沿用起始的边缘分身，依次正扑、斜伸、背身回头和低机位遮镜。每次换景都保留画边分身。",
-    "C": "沿用起始的边缘分身，依次托腮、换边、从下沿伸来、转身挥动、扑近。分身一直留到最后。",
-    "full": "先独处，拉远后分身飞到四周。此后每个镜头都保留边角分身，逐次照做正扑、斜伸、背身回头、低机位遮镜、两次托腮、贴地前伸、转身挥动、最后扑近。"
+    "A": "开场独处，急拉远后分身散开，结束时中心主角正向镜头扑来。",
+    "B": "从贴镜开始，保留斜伸、回头、遮镜和甩镜过程，画边分身跟随原片。",
+    "C": "从侧坐开始，保留托腮眨眼、贴地前伸、转身、上举和再次扑近，画边分身留到最后。",
+    "full": "第一次扑近后继续保留画边分身，直到最后一帧。"
 }
 
 
-def prompt(kind, identity, part="full"):
+def prompt(kind, identity, part="full", bundled=True):
     if not identity.strip():
         raise ValueError("请写出图1中主角的特征。")
-    return ("把视频1里所有大小角色都替换为图片1里同一个" + identity.strip().rstrip("。") +
-            "，包括边缘只露半身、倒置、背面和远处的分身。只替换主体，跟随视频1的动作、机位、前后距离、切点和节奏。"
-            + STAGES[part] + MODES[kind] + "暖白满屏，无黑圈、字幕或旁白。")
+    source = "每只布偶猫" if bundled else "所有大小角色"
+    stage = STAGES[part] if bundled or part != "full" else ""
+    return (f"把视频1里的{source}都换成图片1中的同一个主体（{identity.strip().rstrip('。')}），"
+            "包括远处、背面、倒置和画边只露出一部分的分身。外观只取自图片1。"
+            "逐镜保留视频1的背景、动作、运镜、切点和原声。分身的数量、大小、位置和进出画时机逐镜跟随视频1。"
+            + stage + MODES[kind] + "全屏无黑圈、无字幕。")
 
 
 if __name__ == "__main__":
@@ -45,7 +48,7 @@ if __name__ == "__main__":
         if b"ftyp" not in stream.read(64):
             p.error("这不是可识别的 MP4 参考文件。")
     try:
-        text = prompt(args.kind, args.identity, args.part)
+        text = prompt(args.kind, args.identity, args.part, bundled=path.resolve() == GUIDE)
     except ValueError as exc:
         p.error(str(exc))
     if args.inspect:

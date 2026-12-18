@@ -11,8 +11,8 @@ import subprocess
 import tempfile
 
 
-MUSIC = Path(__file__).resolve().parents[1] / "assets" / "beat.m4a"
-CHECKS = (15, 72, 94, 106, 115, 116, 124, 159, 188, 217, 243, 270, 300, 330, 358)
+MUSIC = Path(__file__).resolve().parents[1] / "assets" / "motion.mp4"
+CHECKS = (15, 83, 94, 110, 116, 141, 186, 216, 225, 243, 270, 300, 309, 324, 357)
 SOUND = "aresample=48000,atrim=end_sample=576000,asetpts=N/SR/TB"
 
 

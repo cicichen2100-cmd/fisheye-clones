@@ -1,4 +1,4 @@
 interface:
   display_name: "分身扑镜"
   short_description: "用一张照片替换动作视频里的主角和边缘分身，保留每次扑镜和转场"
-  default_prompt: "用 $fisheye-clones 把参考视频中所有大小角色都替换成我这张照片的主角，保留 12 秒运镜和切点。"
+  default_prompt: "用 $fisheye-clones 把内置视频中的布偶猫和所有画边分身都换成我照片里的主角，保留原片的动作、运镜、切点和声音。"
