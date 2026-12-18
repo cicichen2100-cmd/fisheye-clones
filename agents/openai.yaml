@@ -1,4 +1,4 @@
 interface:
   display_name: "分身扑镜"
-  short_description: "上传一张照片，让主角和迷你分身在白棚里连拍九个鱼眼卡点动作"
-  default_prompt: "用 $fisheye-clones 把这张照片的主角做成 12 秒白棚分身扑镜视频。"
+  short_description: "用一张照片替换动作视频里的主角和边缘分身，保留每次扑镜和转场"
+  default_prompt: "用 $fisheye-clones 把参考视频中所有大小角色都替换成我这张照片的主角，保留 12 秒运镜和切点。"
